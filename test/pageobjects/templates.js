@@ -8,12 +8,24 @@ class Templates extends Parent {
         get addMilestone () {
             return $('button[data-testid="link-button-Add Milestone"]');
             }
+        get createdMilestone () {
+            return $('div[role="rowgroup"].fui-DataGridBody.fui-TableBody.___1iumf1s.ftgm304.f5zp4f.f1p9o1ba.fly5x3f.f1dswu5g.fdclmfp.f18wj7mp.faxpca8.fqau7xy.f1xlgggw.fniynbn.fuqy72e.f157guqj > div'); // Missing selector
+        }
         // CREATE/EDIT MILESTONE
             get milestoneName () {
                 return $('input[data-testid="milestone-template-name-input"]');
             }
+            get milestoneNameInvalid () {
+                return $('input[data-testid="milestone-template-name-input"][aria-invalid="true"]');
+            }
+            get milestoneNameErrorMessage () {
+                return $('div#field-r85__validationMessage');
+            }
             get milestoneDescription () {
                 return $('textarea[data-testid="milestone-template-description-input"]');
+            }
+            get milestoneDescErrorMessage () {
+                return $(''); // Not sure what to put here; the site doesn't have this yet.
             }
             get milestoneDescCharCount () {
                 return $('div#field-rmf__hint.fui-Field__hint.r5c4z9l');
@@ -58,18 +70,52 @@ class Templates extends Parent {
             get eventCancel () {
                 return $('button[data-testid="event-template-dialog-cancel"]');
             }
+            get eventOrTask1 () {
+                return $('div:first-child.fui-DataGridRow.fui-TableRow.___x1vas00.f19n0e5.f1ewtqcl.f1jazu75.f1xeqee6.f1dxfoyt.f2krc9w.f1wfn5kd.f1g4hkjv.f15ngxrw.fjbbrdp.f1t94bn6.feu1g3u.f1uorfem.fw60kww.f1v3eptx.f8gmj8i.f1ap8nzx.f1igan7k.fjag8bx.f1facbz3.f22iagw.f122n59.fg1dust.fv1gydk');
+            }
+            get eventOrTask2 () {
+                return $('div:last-child.fui-DataGridRow.fui-TableRow.___x1vas00.f19n0e5.f1ewtqcl.f1jazu75.f1xeqee6.f1dxfoyt.f2krc9w.f1wfn5kd.f1g4hkjv.f15ngxrw.fjbbrdp.f1t94bn6.feu1g3u.f1uorfem.fw60kww.f1v3eptx.f8gmj8i.f1ap8nzx.f1igan7k.fjag8bx.f1facbz3.f22iagw.f122n59.fg1dust.fv1gydk');
+            }
+            get eventsOrTasks () {
+                return [
+                    this.eventOrTask1,
+                    this.eventOrTask2
+                ];
+            }
+            get eventOrTaskMore1 () {
+                return $(''); // Missing selector
+            }
+            get eventOrTaskMore2 () {
+                return $(''); // Missing selector
+            }
         // ADD/EDIT TASK IN MILESTONE
             get addTask () {
                 return $('button[data-testid="link-button-Add Task"]');
             }
             get billableCheckbox () {
-                return $('button')
+                return $('button[data-testid="task-template-dialog-billable-button"]');
+            }
+            get taskTitle () {
+                return $('input[data-testid="task-template-dialog-title"]');
+            }
+            get taskDescription () {
+                return $('textarea[data-testid="task-template-dialog-textarea"]');
+            }
+            get taskDescCharCount () {
+                return $('div#field-rnv__hint');
             }
     // FUNCTIONS
         openAddMilestone () {
         this.templatesTab.click();
         this.addMilestone.click();
-    }
+        }
+        enterValue (selector, yourValue) {
+            selector.setValue(yourValue);
+        }
+        createNewMilestone () {
+            this.milestoneSubmit.click();
+        }
+
 
 }
 
