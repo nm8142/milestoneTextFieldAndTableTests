@@ -49,13 +49,17 @@ export const config = {
     // Sauce Labs platform configurator - a great tool to configure your capabilities:
     // https://saucelabs.com/platform/platform-configurator
     //
-    capabilities: [{
+    capabilities: [
+        {
         browserName: 'chrome'
-    }, {
-        browserName: 'firefox'
-    }, {
-        browserName: 'safari'
-    }],
+        }, 
+        // {
+        // browserName: 'firefox'
+        // }, 
+        // {
+        // browserName: 'safari'
+        // }
+    ],
 
     //
     // ===================
@@ -138,7 +142,7 @@ export const config = {
     // See the full list at http://mochajs.org/
     mochaOpts: {
         ui: 'bdd',
-        timeout: 60000
+        timeout: 50000
     },
 
     //

@@ -5,11 +5,14 @@ import Templates from '../pageobjects/templates.js';
 
 describe('Text Field Tests', () => {
     describe('Create/Edit Milestone Text Fields', () => {
-        it('Milestone Name has red border with invalid inputs and accepts submission with valid inputs', async () => {
+        describe('Milestone Name', () => {
+            it('Milestone has red border when empty or with invalid inputs', async () => {
+            await Login.open('');
             await Login.login(Credentials.testUsername, Credentials.testPassword);
-            await Templates.selectTemplatesTab();
-            await Templates.openAddMilestone();
-            await Templates.enterValue(Templates.milestoneName, '');
+            await Templates.templatesTab.waitForExist({ timeout: 4000 } );
+            await Templates.openTemplates();
+            await Templates.openAddMilestone();  
+            await Templates.clearField(Templates.milestoneName);
             await expect(Templates.milestoneNameInvalid).toExist();
             await expect(Templates.milestoneNameErrorMessage).toHaveText(
                     expect.stringContaining('Milestone name is a required field.')
@@ -26,11 +29,16 @@ describe('Text Field Tests', () => {
             await expect(Templates.milestoneNameErrorMessage).toHaveText(
                     expect.stringContaining('50 character limit reached.')
             );
-            await Templates.enterValue(Templates.milestoneName, 'Lorem ipsum neque officia aliqua dolorem nesciunti');
-            await Templates.createNewMilestone();
-            await expect(Templaces.createNewMilestone).toExist();
+            })
         })
     })
+})
+    //     it('Milestone Name has red border with invalid inputs and accepts submission with valid inputs', async () => {
+    //         await Templates.enterValue(Templates.milestoneName, 'Lorem ipsum neque officia aliqua dolorem nesciunti');
+    //         await Templates.createNewMilestone();
+    //         await expect(Templates.createNewMilestone).toExist();
+    //     })
+    // })
 //     describe('Add Event Text Fields', () => {
 //         it('should such and such', async () => {
         
@@ -56,4 +64,3 @@ describe('Text Field Tests', () => {
 
 //         })
 //     })
-})

@@ -1,4 +1,5 @@
 import Parent from './parent.js';
+import { Key } from 'webdriverio'
 
 class Templates extends Parent {
     // GETTERS
@@ -105,9 +106,17 @@ class Templates extends Parent {
                 return $('div#field-rnv__hint');
             }
     // FUNCTIONS
+
         openAddMilestone () {
-        this.templatesTab.click();
+        this.newTemplate.click();
         this.addMilestone.click();
+        }
+        clearField (selector) {
+            const modifier = process.platform === 'darwin' ? Key.Meta : Key.Ctrl;
+            selector.click();
+            browser.keys([modifier, 'a']);
+            browser.keys([Key.Backspace]);
+            browser.keys([Key.Tab]);
         }
         enterValue (selector, yourValue) {
             selector.setValue(yourValue);

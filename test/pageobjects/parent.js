@@ -25,7 +25,7 @@ export default class Parent {
         this.accountsDropdown.click();
         this.switchAccount.click();
     }
-    selectTemplatesTab () {
+    openTemplates () {
         this.templatesTab.click();
     }
 }
