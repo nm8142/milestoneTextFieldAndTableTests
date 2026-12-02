@@ -112,11 +112,11 @@ class Templates extends Parent {
         this.addMilestone.click();
         }
         clearField (selector) {
-            const modifier = process.platform === 'darwin' ? Key.Meta : Key.Ctrl;
+            const selectorValue = selector.getValue();
             selector.click();
-            browser.keys([modifier, 'a']);
-            browser.keys([Key.Backspace]);
-            browser.keys([Key.Tab]);
+            for (let i = 0; i < selectorValue.length; i++) {
+                browser.keys([Key.Backspace]);
+            }
         }
         enterValue (selector, yourValue) {
             selector.setValue(yourValue);
