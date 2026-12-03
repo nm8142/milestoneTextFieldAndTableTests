@@ -6,30 +6,23 @@ import Templates from '../pageobjects/templates.js';
 describe('Text Field Tests', () => {
     describe('Create/Edit Milestone Text Fields', () => {
         describe('Milestone Name', () => {
-            it('Milestone has red border when empty or with invalid inputs', async () => {
-            await Login.open('');
-            await Login.login(Credentials.testUsername, Credentials.testPassword);
-            await Templates.templatesTab.waitForExist({ timeout: 4000 } );
-            await Templates.openTemplates();
-            await Templates.openAddMilestone();  
-            await Templates.clearField(Templates.milestoneName);
-            await expect(Templates.milestoneNameInvalid).toExist();
-            await expect(Templates.milestoneNameErrorMessage).toHaveText(
-                    expect.stringContaining('Milestone name is a required field.')
-            );
-            await Templates.enterValue(Templates.milestoneName, '$');
-            await expect(Templates.milestoneNameInvalid).toExist();
-            await expect(Templates.milestoneNameErrorMessage).toHaveText(
-                    expect.stringContaining('Contains invalid characters.')
-            );
-            await Templates.enterValue(Templates.milestoneName, '1');
-            await expect(!Templates.milestoneNameInvalid).toExist();
-            await Templates.enterValue(Templates.milestoneName, 'Lorem ipsum neque officia aliqua dolorem nesciuntia');
-            await expect(Templates.milestoneNameInvalid).toExist();
-            await expect(Templates.milestoneNameErrorMessage).toHaveText(
-                    expect.stringContaining('50 character limit reached.')
-            );
-            })
+            it('Milestone has red border and appropriate error message when empty', async () => {
+                await Login.open('');
+                await Login.login(Credentials.testUsername, Credentials.testPassword);
+                await Templates.openTemplates();
+                await Templates.openAddMilestone();  
+                await Templates.clearField(Templates.milestoneName);
+                await expect(Templates.milestoneNameInvalid).toExist();
+                await expect(Templates.milestoneNameErrorMessage).toHaveText('Milestone name is a required field.');
+            });
+            it('Milestone has red border and appropriate error message when given invalid inputs', async () => {
+                await Templates.enterValue(Templates.milestoneName, '$');
+                await expect(Templates.milestoneNameInvalid).toExist();
+                await expect(Templates.milestoneNameErrorMessage).toHaveText('Contains invalid characters');
+                await Templates.enterValue(Templates.milestoneName, 'Lorem ipsum neque officia aliqua dolorem nesciuntia');
+                await expect(Templates.milestoneNameInvalid).toExist();
+                await expect(Templates.milestoneNameErrorMessage).toHaveText('50 character limit reached.');
+            });
         })
     })
 })

@@ -21,11 +21,11 @@ export default class Parent {
     open (path) {
         return browser.url(`https://app.thecasework.com/${path}`)
     }
-    switchToOtherAccount () {
-        this.accountsDropdown.click();
-        this.switchAccount.click();
+    async switchToOtherAccount () {
+        await this.accountsDropdown.click();
+        await this.switchAccount.click();
     }
-    openTemplates () {
-        this.templatesTab.click();
+    async openTemplates () {
+        await this.templatesTab.click();
     }
 }

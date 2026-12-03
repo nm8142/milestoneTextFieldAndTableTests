@@ -20,7 +20,7 @@ class Templates extends Parent {
                 return $('input[data-testid="milestone-template-name-input"][aria-invalid="true"]');
             }
             get milestoneNameErrorMessage () {
-                return $('div#field-r85__validationMessage');
+                return $('div.fui-Field__validationMessage.r5c4z9l.___1bt1r9m.f1hcrxcs.frawy03');
             }
             get milestoneDescription () {
                 return $('textarea[data-testid="milestone-template-description-input"]');
@@ -107,22 +107,22 @@ class Templates extends Parent {
             }
     // FUNCTIONS
 
-        openAddMilestone () {
-        this.newTemplate.click();
-        this.addMilestone.click();
+        async openAddMilestone () {
+        await this.newTemplate.click();
+        await this.addMilestone.click();
         }
-        clearField (selector) {
-            const selectorValue = selector.getValue();
-            selector.click();
-            for (let i = 0; i < selectorValue.length; i++) {
-                browser.keys([Key.Backspace]);
-            }
+        async clearField (selector) {
+            const modifier = process.platform === 'darwin' ? Key.Command : Key.Control;
+            await selector.click();
+            await browser.keys([modifier, 'a']);
+            await browser.keys([Key.Backspace]);
+            await browser.keys([Key.Tab]);
         }
         enterValue (selector, yourValue) {
             selector.setValue(yourValue);
         }
-        createNewMilestone () {
-            this.milestoneSubmit.click();
+        async createNewMilestone () {
+            await this.milestoneSubmit.click();
         }
 
 
