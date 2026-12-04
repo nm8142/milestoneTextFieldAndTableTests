@@ -52,13 +52,7 @@ export const config = {
     capabilities: [
         {
         browserName: 'chrome'
-        }, 
-        // {
-        // browserName: 'firefox'
-        // }, 
-        // {
-        // browserName: 'safari'
-        // }
+        }
     ],
 
     //
@@ -142,7 +136,7 @@ export const config = {
     // See the full list at http://mochajs.org/
     mochaOpts: {
         ui: 'bdd',
-        timeout: 50000
+        timeout: 40000
     },
 
     //

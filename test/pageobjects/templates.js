@@ -105,8 +105,6 @@ class Templates extends Parent {
             get taskDescCharCount () {
                 return $('div#field-rnv__hint');
             }
-    // FUNCTIONS
-
         async openAddMilestone () {
         await this.newTemplate.click();
         await this.addMilestone.click();
