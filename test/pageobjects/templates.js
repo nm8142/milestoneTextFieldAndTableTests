@@ -57,6 +57,9 @@ class Templates extends Parent {
             get eventName () {
                 return $('input[name="eventName"]');
             }
+            get eventNameErrorMessage () {
+                return $('//div[text()="Event Name is a required field"]');
+            }
             get eventDaysFromCreated () {
                 return $('input[name="daysFromRetained"]');
             }
@@ -69,7 +72,7 @@ class Templates extends Parent {
             get eventDescCharCount () {
                 return $('div#field-rnq__hint');
             }
-            get saveEventTemplate () {
+            get eventSaveTemplate () {
                 return $('button[data-testid="event-template-dialog-save"]');
             }
             get eventCancel () {
@@ -106,7 +109,11 @@ class Templates extends Parent {
             await browser.keys([Key.Backspace]);
             await browser.keys([Key.Tab]);
         }
+        async unfocus () {
+            await browser.keys([Key.Tab]);
+        }
         async enterValue (selector, yourValue) {
+            await selector.click();
             await selector.setValue(yourValue);
         }
         async submitMilestone () {
@@ -131,15 +138,44 @@ class Templates extends Parent {
             await this.milestoneCancel.click();
         }
         async tableCheck (rowName) {
-            return $(`//span[text()=${rowName}]`);
+            return $(`//span[text()="${rowName}"]`);
         }
         async counterCheck (selector, string, charMax) {
             await selector.click();
             await selector.setValue(string);
             return $(`//div[contains(text(), "${string.length} / ${charMax}")]`)
         }
+        async redBorderCheck (selector) {
+            return $(`${selector}[aria-invalid="true"]`);
+        }
+        async errorMessageCheck (errorMessage) {
+            return $(`//div[text()="${errorMessage}"]`);
+        }
+        async placeholderCheck (selector, placeholder) {
+            return $(`${selector}[placeholder="${placeholder}"]`);
+        }
+        async validMilestoneDueDaysCheck (milestoneTitle, validDueDays) {
+            await this.milestoneName.click();
+            await this.milestoneName.setValue(milestoneTitle);
+            await this.milestoneDueDaysFromCreated.click();
+            await this.milestoneDueDaysFromCreated.setValue(validDueDays);
+            await this.milestoneSubmit.click();
+        }
+        async validEventNameCheck (eventTitle) {
+            await this.eventName.click();
+            await this.eventName.setValue(eventTitle);
+            await this.eventSaveTemplate.click();
+        }
         generateRandomString (charLength) {
             chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+            return Array.from({ length: charLength }, () => chars.charAt(Math.floor(Math.random() * chars.length))).join('');
+        }
+        generateRandomNumberString (charLength) {
+            chars = '0123456789';
+            return Array.from({ length: charLength }, () => chars.charAt(Math.floor(Math.random() * chars.length))).join('');
+        }
+        generateRandomAlphaString (charLength) {
+            chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
             return Array.from({ length: charLength }, () => chars.charAt(Math.floor(Math.random() * chars.length))).join('');
         }
         // PROPERTIES

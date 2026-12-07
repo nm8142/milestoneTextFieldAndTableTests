@@ -72,34 +72,60 @@ describe('Text Field Tests', () => {
             });
         });
         describe('Due Days from Created', () => {
-            it('accepts up to fifty digits', async () => {
-                
+            it('has placeholder text when empty', async () => {
+                await Templates.clearField(Templates.milestoneDueDaysFromCreated);
+                await expect(Templates.placeholderCheck(Templates.milestoneDueDaysFromCreated, 0)).toExist();
             });
-            it('rejects non-numerical inputs and displays appropriate error message', () => {
-
+            it('rejects non-numerical inputs and displays red border and appropriate error message', async () => {
+                await Templates.milestoneDueDaysFromCreated.setValue(generateRandomAlphaString(1))
+                await expect.soft(Templates.redBorderCheck(Templates.milestoneDueDaysFromCreated)).toExist();
+                await expect.soft(Templates.errorMessageCheck('Enter a number')).toExist();
+            });
+            it('accepts up to fifty digits and displays red border and appropriate error message for reaching limit', async () => {
+                await Templates.milestoneDueDaysFromCreated.setValue(Templates.generateRandomNumberString(51));
+                await expect.soft(Templates.redBorderCheck(Templates.milestoneDueDaysFromCreated)).toExist();
+                await expect.soft(Templates.errorMessageCheck('50 character limit reached')).toExist();
+            });
+            it('submits with valid inputs', async () => {
+                await Templates.validMilestoneDueDaysCheck('test', Templates.generateRandomNumberString(50));
+                await expect(tableCheck('test')).toExist();
             });
         });
     });
     describe('Add Event Text Fields', () => {
         describe('Event Name', () => {
-            it('accepts up to 50 characters', async () => {
-
-            });
             it('displays red border and appropriate error message when left empty', async () => {
-
+                await Templates.openAddMilestone();
+                await Templates.addEvent.click();
+                await Templates.unfocus();
+                await expect.soft(Templates.redBorderCheck(Templates.eventName)).toExist();
+                await expect.soft(Templates.errorMessageCheck('Event Name is a required field.'))
             });
-            it('displays red border and appropriate error message when character limit reached', async () => {
-
+            it('displays red border and appropriate error message when 50 character limit reached', async () => {
+                await Templates.eventName.click();
+                await Templates.eventName.setValue(Templates.generateRandomString(51));
+                await expect.soft(Templates.redBorderCheck(Templates.eventName)).toExist();
+                await expect(Templates.errorMessageCheck('Max 50 characters'));
+            });
+            it('submits with valid inputs', async () => {
+                await Templates.validEventNameCheck('R');
+                await expect(Templates.tableCheck('R')).toExist();
             });
         });
         describe('Days from Created', () => {
-            it('accepts up to fifty digits', async () => {
-
+            it('displays placeholder "0" when empty', async () => {
+                await Templates.clearField(Templates.eventDaysFromCreated);
+                await expect(Templates.placeholderCheck(Templates.eventDaysFromCreated, 0)).toExist();
+            });
+            it('displays red border and appropriate error message for non-numerical inputs', async () => {
+                await Templates.eventDaysFromCreated.setValue(generateRandomAlphaString(1));
+                await expect(Templates.redBorderCheck(Templates.eventDaysFromCreated)).toExist();
+                await expect.soft(Templates.errorMessageCheck('Please enter a number.'));
+            });
+            it('displays red border and appropriate error message for reaching the character limit', async () => {
+                await Templates.eventDaysFromCreated.setValue(generateRandomNumberString(50))
             });
             it('rejects non-numerical inputs', async () => {
-
-            });
-            it('displays red border and appropriate error message for invalid inputs', async () => {
 
             });
         });
