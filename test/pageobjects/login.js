@@ -11,7 +11,7 @@ class Login extends Parent {
     get loginButton () {
         return $('button[data-testid="login-submit"]');
     }
-    // FUNCTIONS
+    // METHODS
     async login (username, password) {
         await this.usernameField.setValue(username, { mask: true});
         await this.passwordField.setValue(password, { mask: true });

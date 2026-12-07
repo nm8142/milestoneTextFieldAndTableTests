@@ -3,6 +3,7 @@ import { Key } from 'webdriverio'
 
 class Templates extends Parent {
     // GETTERS
+        // TEMPLATES PAGE
         get newTemplate () {
             return $('button[data-testid="case-templates-new-template-button"]');
             }
@@ -26,10 +27,13 @@ class Templates extends Parent {
                 return $('textarea[data-testid="milestone-template-description-input"]');
             }
             get milestoneDescErrorMessage () {
-                return $(''); // Not sure what to put here; the site doesn't have this yet.
+                return false; // Because it doesn't exist yet.
+            }
+            get milestoneDescInvalid () {
+                return false; // Doesn't exist yet.
             }
             get milestoneDescCharCount () {
-                return $('div#field-rmf__hint.fui-Field__hint.r5c4z9l');
+                return $('//div[contains(text(), "/ 800")]');
             }
             get milestoneDueDaysFromCreated () {
                 return $('input[data-testid="milestone-template-due-days-input"]');
@@ -38,7 +42,7 @@ class Templates extends Parent {
                 return $('textarea[data-testid="milestone-template-deliverables-input"]');
             }
             get milestoneDelCharCount () {
-                return $('div#field-rmg__hint');
+                return $('//div[contains(text(), "/ 1000")]');
             }
             get milestoneSubmit () {
                 return $('button[data-testid="milestone-template-submit-button"]');
@@ -71,24 +75,6 @@ class Templates extends Parent {
             get eventCancel () {
                 return $('button[data-testid="event-template-dialog-cancel"]');
             }
-            get eventOrTask1 () {
-                return $('div:first-child.fui-DataGridRow.fui-TableRow.___x1vas00.f19n0e5.f1ewtqcl.f1jazu75.f1xeqee6.f1dxfoyt.f2krc9w.f1wfn5kd.f1g4hkjv.f15ngxrw.fjbbrdp.f1t94bn6.feu1g3u.f1uorfem.fw60kww.f1v3eptx.f8gmj8i.f1ap8nzx.f1igan7k.fjag8bx.f1facbz3.f22iagw.f122n59.fg1dust.fv1gydk');
-            }
-            get eventOrTask2 () {
-                return $('div:last-child.fui-DataGridRow.fui-TableRow.___x1vas00.f19n0e5.f1ewtqcl.f1jazu75.f1xeqee6.f1dxfoyt.f2krc9w.f1wfn5kd.f1g4hkjv.f15ngxrw.fjbbrdp.f1t94bn6.feu1g3u.f1uorfem.fw60kww.f1v3eptx.f8gmj8i.f1ap8nzx.f1igan7k.fjag8bx.f1facbz3.f22iagw.f122n59.fg1dust.fv1gydk');
-            }
-            get eventsOrTasks () {
-                return [
-                    this.eventOrTask1,
-                    this.eventOrTask2
-                ];
-            }
-            get eventOrTaskMore1 () {
-                return $(''); // Missing selector
-            }
-            get eventOrTaskMore2 () {
-                return $(''); // Missing selector
-            }
         // ADD/EDIT TASK IN MILESTONE
             get addTask () {
                 return $('button[data-testid="link-button-Add Task"]');
@@ -103,8 +89,12 @@ class Templates extends Parent {
                 return $('textarea[data-testid="task-template-dialog-textarea"]');
             }
             get taskDescCharCount () {
-                return $('div#field-rnv__hint');
+                return $('//div[contains(text(), "/ 500")]');
             }
+            get taskCancel () {
+                return $('button[data-testid="task-template-dialog-cancel-button"]');
+            }
+    // METHODS
         async openAddMilestone () {
         await this.newTemplate.click();
         await this.addMilestone.click();
@@ -116,14 +106,48 @@ class Templates extends Parent {
             await browser.keys([Key.Backspace]);
             await browser.keys([Key.Tab]);
         }
-        enterValue (selector, yourValue) {
-            selector.setValue(yourValue);
+        async enterValue (selector, yourValue) {
+            await selector.setValue(yourValue);
         }
-        async createNewMilestone () {
+        async submitMilestone () {
             await this.milestoneSubmit.click();
         }
-
-
+        async abortNewEvent (eventName) {
+            await this.addEvent.click();
+            await this.eventName.setValue(eventName);
+            this.abortNewEventName = eventName;
+            await this.eventCancel.click();
+        }
+        async abortNewTask (taskName, taskDesc) {
+            await this.addTask.click();
+            await this.taskTitle.setValue(taskName);
+            this.abortNewTaskName = taskName;
+            await this.taskDescription.setValue(taskDesc);
+            await this.taskCancel.click();
+        }
+        async abortNewMilestone (milestoneTitle) {
+            await this.milestoneName.setValue(milestoneTitle);
+            this.abortNewMilestoneName = milestoneTitle;
+            await this.milestoneCancel.click();
+        }
+        async tableCheck (rowName) {
+            return $(`//span[text()=${rowName}]`);
+        }
+        async counterCheck (selector, string, charMax) {
+            await selector.click();
+            await selector.setValue(string);
+            return $(`//div[contains(text(), "${string.length} / ${charMax}")]`)
+        }
+        generateRandomString (charLength) {
+            chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+            return Array.from({ length: charLength }, () => chars.charAt(Math.floor(Math.random() * chars.length))).join('');
+        }
+        // PROPERTIES
+        abortEventName;
+        abortNewTaskName;
+        abortNewMilestoneName;
+        fiftyOneChars = 'Lorem ipsum neque officia aliqua dolorem nesciuntia';
+        fiftyChars = 'Lorem ipsum neque officia aliqua dolorem nesciunti';
 }
 
 export default new Templates();
