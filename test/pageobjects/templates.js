@@ -91,11 +91,15 @@ class Templates extends Parent {
             get taskDescription () {
                 return $('textarea[data-testid="task-template-dialog-textarea"]');
             }
-            get taskDescCharCount () {
-                return $('//div[contains(text(), "/ 500")]');
-            }
             get taskCancel () {
                 return $('button[data-testid="task-template-dialog-cancel-button"]');
+            }
+        // TABLES
+            get tableRowMore () {
+                return $('button[aria-label="More items');
+            }
+            get moreEdit () {
+                return $('div[data-testid=""]')
             }
     // METHODS
         async openAddMilestone () {
@@ -137,21 +141,21 @@ class Templates extends Parent {
             this.abortNewMilestoneName = milestoneTitle;
             await this.milestoneCancel.click();
         }
-        async tableCheck (rowName) {
-            return $(`//span[text()="${rowName}"]`);
+        tableCheck (rowText) {
+            return $(`//span[text()="${rowText}"]`);
         }
-        async counterCheck (selector, string, charMax) {
-            await selector.click();
-            await selector.setValue(string);
+       counterCheck (selector, string, charMax) {
+            selector.click();
+            selector.setValue(string);
             return $(`//div[contains(text(), "${string.length} / ${charMax}")]`)
         }
-        async redBorderCheck (selector) {
+        redBorderCheck (selector) {
             return $(`${selector}[aria-invalid="true"]`);
         }
-        async errorMessageCheck (errorMessage) {
+        errorMessageCheck (errorMessage) {
             return $(`//div[text()="${errorMessage}"]`);
         }
-        async placeholderCheck (selector, placeholder) {
+        placeholderCheck (selector, placeholder) {
             return $(`${selector}[placeholder="${placeholder}"]`);
         }
         async validMilestoneDueDaysCheck (milestoneTitle, validDueDays) {
@@ -179,6 +183,25 @@ class Templates extends Parent {
             await this.eventDescription.setValue(eventDesc);
             await this.eventSaveTemplate.click();
         }
+        async addOrEditEvent (isAdd, eventTitle, eventDesc, eventDaysFrom, isDueDate) {
+            textboxSelectors = [this.eventName, this.eventDescription, this.eventDaysFromCreated];
+            textboxParams = [eventTitle, eventDesc, eventDaysFrom];
+            if (isAdd === true) {
+                await this.addEvent.click();
+            }
+            if (isDueDate === true) {
+                await this.eventIsDueDateCheckbox.click()
+            }
+            for (i = 0; i < textboxParams.length; i++) {
+                await textboxSelectors[i].click()
+                await textboxSelectors[i].setValue(textboxParams[i]);
+            }
+            await this.eventSaveTemplate.click();
+        }
+        async editFromMore () {
+            await this.tableRowMore.click();
+            await this.testIDSelector('div','custom-data-table-context-menu-item-Edit').click();
+        }
         generateRandomString (charLength) {
             chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
             return Array.from({ length: charLength }, () => chars.charAt(Math.floor(Math.random() * chars.length))).join('');
@@ -190,6 +213,13 @@ class Templates extends Parent {
         generateRandomAlphaString (charLength) {
             chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
             return Array.from({ length: charLength }, () => chars.charAt(Math.floor(Math.random() * chars.length))).join('');
+        }
+        testIDSelector (tag, testID) {
+            return $(`${tag}[data-testid="${testID}"]`);
+        }
+        async deleteFromMore () {
+            await this.tableRowMore.click();
+            await this.testIDSelector('div','custom-data-table-context-menu-item-Remove').click();
         }
         // PROPERTIES
         abortEventName;

@@ -175,13 +175,13 @@ describe('Text Field Tests', () => {
                 await expect(Templates.redBorderCheck(Templates.taskDescription)).toExist();
                 await expect(Templates.errorMessageCheck('Task text is a required field.'));
             });
-// UNFINISHED BEYOND THIS POINT
             it('allows up to 500 characters', async () => {
                 await Templates.counterCheck(Templates.taskDescription, generateRandomString(501), 500);
-
+                await expect(Templates.counterCheck(Templates.taskDescription, generateRandomString(500), 500)).toExist()
             });
             it('displays red border and error message when character limit reached', async () => {
-
+                await expect.soft(Templates.redBorderCheck(Templates.taskDescription)).toExist();
+                await expect.soft(Templates.errorMessageCheck('500 character limit reached'));
             });
         });
     });
@@ -189,12 +189,26 @@ describe('Text Field Tests', () => {
 describe('Table Tests', () => {
     describe('Events Table', () => {
         it('adds, edits, and removes events', async () => {
-
+            await Templates.taskCancel.click();
+            await Templates.addOrEditEvent(true, 'a', '', '', false);
+            await expect(Templates.tableCheck('a'));
+            await Templates.editFromMore();
+            await Templates.addOrEditEvent(false, 'a', '', '', true);
+            await expect(Templates.tableCheck('Yes'));
+            await Templates.deleteFromMore();
+            await expect(Templates.tableCheck('Yes')).not.toExist();
         });
     });
     describe('Tasks Table', () => {
         it('adds, edits, and removes tasks', async () => {
-
+            await Templates.eventCancel.click();
+            await Templates.addOrEditTask(true, 'a', '', '', false);
+            await expect(Templates.tableCheck('a'));
+            await Templates.editFromMore();
+            await Templates.addOrEditTask(false, 'a', '', '', true);
+            await expect(Templates.tableCheck('Non-Billable'));
+            await Templates.deleteFromMore();
+            await expect(Templates.tableCheck('Non-Billable')).not.toExist();
         });
     });
 });
