@@ -4,16 +4,16 @@ import Login from '../pageobjects/login.js';
 import Templates from '../pageobjects/templates.js';
 
 describe('Create/Edit Milestone', () => {
-        describe('Milestone Name', () => {
+        describe('Milestone Name', () => { 
             it('displays red border and appropriate error message when empty', async () => {
+                await Login.login(Credentials.testUsername,Credentials.testPassword);
                 await Templates.openAddMilestone();  
-                await Templates.clearField(Templates.milestoneName);
-                await expect.soft(Templates.milestoneNameInvalid).toExist();
-                await expect.soft(Templates.milestoneNameErrorMessage).toHaveText('Milestone name is a required field.');
+                await Templates.clearField(Templates.testIDSelector('input','milestone-template-name-input'));
+                await expect.soft(Templates.redBorderCheck(Templates.testIDSelector('input','milestone-template-name-input'))).toExist();
+                await expect.soft(Templates.errorMessageCheck('Milestone name is a required field.')).toExist();
             });
             it('displays red border and appropriate error message when given invalid inputs', async () => {
-                await Templates.enterValue(Templates.milestoneName, '$');
-                await expect.soft(Templates.milestoneNameInvalid).toExist();
+                await expect.soft(Templates.redBorderCheck()).toExist();
                 await expect.soft(Templates.milestoneNameErrorMessage).toHaveText('Contains invalid characters');
                 await Templates.enterValue(Templates.milestoneName, Templates.fiftyOneChars);
                 await expect.soft(Templates.milestoneNameInvalid.toExist());

@@ -5,8 +5,6 @@ class Login extends Parent {
         await super.testIDSelector('input','login-username').setValue(username, { mask: true});
         await super.testIDSelector('input','login-password').setValue(password, { mask: true });
         await super.testIDSelector('button','login-submit').click();
-    }
-    async templatesTabCheck () {
         while (!(super.testIDSelector('button','vert-nav-templates').isExisting())) {
                     await super.theCaseWork.refresh(); // Consider waitUntil
                     if (await super.testIDSelector('button','vert-nav-templates').isExisting()) {

@@ -3,46 +3,18 @@ import { Key } from 'webdriverio'
 
 class Templates extends Parent {
     // GETTERS
-        // TEMPLATES PAGE
-        get newTemplate () {
-            return $('button[data-testid="case-templates-new-template-button"]');
-            }
-        get addMilestone () {
-            return $('button[data-testid="link-button-Add Milestone"]');
-            }
-        get createdMilestone () {
-            return $('div[role="rowgroup"].fui-DataGridBody.fui-TableBody.___1iumf1s.ftgm304.f5zp4f.f1p9o1ba.fly5x3f.f1dswu5g.fdclmfp.f18wj7mp.faxpca8.fqau7xy.f1xlgggw.fniynbn.fuqy72e.f157guqj > div'); // Missing selector
-        }
         // CREATE/EDIT MILESTONE
             get milestoneName () {
                 return $('input[data-testid="milestone-template-name-input"]');
             }
-            get milestoneNameInvalid () {
-                return $('input[data-testid="milestone-template-name-input"][aria-invalid="true"]');
-            }
-            get milestoneNameErrorMessage () {
-                return $('div.fui-Field__validationMessage.r5c4z9l.___1bt1r9m.f1hcrxcs.frawy03');
-            }
             get milestoneDescription () {
                 return $('textarea[data-testid="milestone-template-description-input"]');
-            }
-            get milestoneDescErrorMessage () {
-                return false; // Because it doesn't exist yet.
-            }
-            get milestoneDescInvalid () {
-                return false; // Doesn't exist yet.
-            }
-            get milestoneDescCharCount () {
-                return $('//div[contains(text(), "/ 800")]');
             }
             get milestoneDueDaysFromCreated () {
                 return $('input[data-testid="milestone-template-due-days-input"]');
             }
             get milestoneDeliverables () {
                 return $('textarea[data-testid="milestone-template-deliverables-input"]');
-            }
-            get milestoneDelCharCount () {
-                return $('//div[contains(text(), "/ 1000")]');
             }
             get milestoneSubmit () {
                 return $('button[data-testid="milestone-template-submit-button"]');
@@ -57,9 +29,6 @@ class Templates extends Parent {
             get eventName () {
                 return $('input[name="eventName"]');
             }
-            get eventNameErrorMessage () {
-                return $('//div[text()="Event Name is a required field"]');
-            }
             get eventDaysFromCreated () {
                 return $('input[name="daysFromRetained"]');
             }
@@ -68,9 +37,6 @@ class Templates extends Parent {
             }
             get eventDescription () {
                 return $('textarea#field-rnq__control');
-            }
-            get eventDescCharCount () {
-                return $('div#field-rnq__hint');
             }
             get eventSaveTemplate () {
                 return $('button[data-testid="event-template-dialog-save"]');
@@ -98,13 +64,10 @@ class Templates extends Parent {
             get tableRowMore () {
                 return $('button[aria-label="More items');
             }
-            get moreEdit () {
-                return $('div[data-testid=""]')
-            }
     // METHODS
         async openAddMilestone () {
-        await this.newTemplate.click();
-        await this.addMilestone.click();
+        await super.testIDSelector('button','case-templates-new-template-button').click();
+        await super.testIDSelector('button','link-button-Add Milestone').click();
         }
         async clearField (selector) {
             const modifier = process.platform === 'darwin' ? Key.Command : Key.Control;
@@ -165,24 +128,6 @@ class Templates extends Parent {
             await this.milestoneDueDaysFromCreated.setValue(validDueDays);
             await this.milestoneSubmit.click();
         }
-        async validEventNameCheck (eventTitle) {
-            await this.eventName.click();
-            await this.eventName.setValue(eventTitle);
-            await this.eventSaveTemplate.click();
-        }
-        async validEventDaysfromCheck (eventTitle, eventDueDays) {
-            await this.eventDaysFromCreated.click();
-            await this.eventName.setValue(eventTitle);
-            await this.eventDaysFromCreated.setValue(eventDueDays);
-            await this.eventSaveTemplate.click();
-        }
-        async validEventDescCheck (eventTitle, eventDesc) {
-            await this.eventName.click();
-            await this.eventName.setValue(eventTitle);
-            await this.eventDescription.click();
-            await this.eventDescription.setValue(eventDesc);
-            await this.eventSaveTemplate.click();
-        }
         async addOrEditEvent (isAdd, eventTitle, eventDesc, eventDaysFrom, isDueDate) {
             textboxSelectors = [this.eventName, this.eventDescription, this.eventDaysFromCreated];
             textboxParams = [eventTitle, eventDesc, eventDaysFrom];
@@ -202,17 +147,13 @@ class Templates extends Parent {
             await this.tableRowMore.click();
             await this.testIDSelector('div','custom-data-table-context-menu-item-Edit').click();
         }
-        generateRandomString (charLength) {
-            chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
-            return Array.from({ length: charLength }, () => chars.charAt(Math.floor(Math.random() * chars.length))).join('');
-        }
-        generateRandomNumberString (charLength) {
-            chars = '0123456789';
-            return Array.from({ length: charLength }, () => chars.charAt(Math.floor(Math.random() * chars.length))).join('');
-        }
-        generateRandomAlphaString (charLength) {
-            chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
-            return Array.from({ length: charLength }, () => chars.charAt(Math.floor(Math.random() * chars.length))).join('');
+        generateRandomString (charLength, charType) {
+            allChars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+            alphaChars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'
+            numChars = '0123456789';
+            specialChars = '!@#$%^&*()-=_+[]{};,.<>/?'
+            charTypes = [allChars, alphaChars, numChars, specialChars];
+            return Array.from({ length: charLength }, () => charTypes[charType].charAt(Math.floor(Math.random() * charTypes[charType].length))).join('');
         }
         async deleteFromMore () {
             await this.tableRowMore.click();
@@ -222,8 +163,6 @@ class Templates extends Parent {
         abortEventName;
         abortNewTaskName;
         abortNewMilestoneName;
-        fiftyOneChars = 'Lorem ipsum neque officia aliqua dolorem nesciuntia';
-        fiftyChars = 'Lorem ipsum neque officia aliqua dolorem nesciunti';
 }
 
 export default new Templates();
