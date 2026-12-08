@@ -149,7 +149,7 @@ describe('Text Field Tests', () => {
         });
     });
     describe('Add/Edit Task in Milestone Text Fields', () => {
-        describe('Task Title', () => {
+        describe('Title', () => {
             it('produces red border and error message when left empty', async () => {
                 await Templates.addTask.click();
                 await Templates.taskTitle.click();
@@ -170,13 +170,14 @@ describe('Text Field Tests', () => {
             });
         });
         describe('Description', () => {
-            it('allows up to 500 characters', async () => {
-                
-            });
-            it('updates character counter for each character entered', async () => {
-
-            });
             it('displays red border and error message when blank', async () => {
+                await Templates.taskTitle.setValue(generateRandomString(1));
+                await expect(Templates.redBorderCheck(Templates.taskDescription)).toExist();
+                await expect(Templates.errorMessageCheck('Task text is a required field.'));
+            });
+// UNFINISHED BEYOND THIS POINT
+            it('allows up to 500 characters', async () => {
+                await Templates.counterCheck(Templates.taskDescription, generateRandomString(501), 500);
 
             });
             it('displays red border and error message when character limit reached', async () => {
