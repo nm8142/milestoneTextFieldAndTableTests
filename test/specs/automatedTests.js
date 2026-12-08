@@ -119,46 +119,59 @@ describe('Text Field Tests', () => {
             });
             it('displays red border and appropriate error message for non-numerical inputs', async () => {
                 await Templates.eventDaysFromCreated.setValue(generateRandomAlphaString(1));
-                await expect(Templates.redBorderCheck(Templates.eventDaysFromCreated)).toExist();
+                await expect.soft(Templates.redBorderCheck(Templates.eventDaysFromCreated)).toExist();
                 await expect.soft(Templates.errorMessageCheck('Please enter a number.'));
             });
             it('displays red border and appropriate error message for reaching the character limit', async () => {
-                await Templates.eventDaysFromCreated.setValue(generateRandomNumberString(50))
+                await Templates.eventDaysFromCreated.setValue(generateRandomNumberString(51))
+                await expect.soft(Templates.redBorderCheck(Templates.eventDaysFromCreated)).toExist();
+                await expect.soft(Templates.errorMessageCheck('50 character limit reached')).toExist();
             });
-            it('rejects non-numerical inputs', async () => {
-
+            it('submits with valid inputs', async () => {
+                await Templates.validEventDaysfromCheck('Deven', '1');
+                await expect(Templates.tableCheck('1')).toExist();
             });
         });
         describe('Description', () => {
             it('updates character counter for each character entered', async () => {
-
-            });
-            it('accepts up to 200 characters', async () => {
-
-            });
-            it('allows submission with valid inputs', async () => {
-
+                await Templates.counterCheck(Templates.eventDescription, 'Ben', 200);
+                await expect(Templates.counterCheck(eventDescription, 'Ben', 200)).toExist();
             });
             it('produces red border and error message when character limit reached', async () => {
-
+                await Templates.eventDescription.setValue(generateRandomString(201));
+                await expect.soft(Templates.redBorderCheck(Templates.eventDescription)).toExist();
+                await expect.soft(Templates.errorMessageCheck('200 character limit reached'));
+            });
+            it('allows submission with valid inputs', async () => {
+                await Templates.validEventDescCheck('David', 'Ryan');
+                await expect(Templates.tableCheck('Ryan')).toExist();
             });
         });
     });
     describe('Add/Edit Task in Milestone Text Fields', () => {
         describe('Task Title', () => {
-            it('produces red border and error message when empty', async () => {
+            it('produces red border and error message when left empty', async () => {
+                await Templates.addTask.click();
+                await Templates.taskTitle.click();
+                await Templates.unfocus();
+                await expect.soft(Templates.redBorderCheck(Templates.taskTitle)).toExist();
+                await expect.soft(Templates.errorMessageCheck('Task title is a required field.')).toExist();
 
             });
-            it('enforces 150-character limit', async () => {
-
+            it('produces no border with one character', async () => {
+                await Templates.taskTitle.click();
+                await Templates.taskTitle.setValue(generateRandomString(1));
+                await expect(Templates.redBorderCheck(Templates.taskTitle)).not.toExist();
             });
             it('produces red border and error message when character limit reached', async () => {
-
+                await Templates.taskTitle.setValue(generateRandomString(151))
+                await expect(Templates.redBorderCheck(Templates.taskTitle)).toExist();
+                await expect(Templates.errorMessageCheck('Max 150 characters')).toExist();
             });
         });
         describe('Description', () => {
             it('allows up to 500 characters', async () => {
-
+                
             });
             it('updates character counter for each character entered', async () => {
 

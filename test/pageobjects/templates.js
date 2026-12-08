@@ -166,6 +166,19 @@ class Templates extends Parent {
             await this.eventName.setValue(eventTitle);
             await this.eventSaveTemplate.click();
         }
+        async validEventDaysfromCheck (eventTitle, eventDueDays) {
+            await this.eventDaysFromCreated.click();
+            await this.eventName.setValue(eventTitle);
+            await this.eventDaysFromCreated.setValue(eventDueDays);
+            await this.eventSaveTemplate.click();
+        }
+        async validEventDescCheck (eventTitle, eventDesc) {
+            await this.eventName.click();
+            await this.eventName.setValue(eventTitle);
+            await this.eventDescription.click();
+            await this.eventDescription.setValue(eventDesc);
+            await this.eventSaveTemplate.click();
+        }
         generateRandomString (charLength) {
             chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
             return Array.from({ length: charLength }, () => chars.charAt(Math.floor(Math.random() * chars.length))).join('');
