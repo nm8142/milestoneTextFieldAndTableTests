@@ -1,21 +1,27 @@
 import Parent from './parent.js';
 
 class Login extends Parent {
-    // GETTERS
-    get usernameField () {
-        return $('input[data-testid="login-username"]');
-    }
-    get passwordField () {
-        return $('input[data-testid="login-password"]');
-    }
-    get loginButton () {
-        return $('button[data-testid="login-submit"]');
-    }
-    // METHODS
     async login (username, password) {
-        await this.usernameField.setValue(username, { mask: true});
-        await this.passwordField.setValue(password, { mask: true });
-        await this.loginButton.click();
+        await super.testIDSelector('input','login-username').setValue(username, { mask: true});
+        await super.testIDSelector('input','login-password').setValue(password, { mask: true });
+        await super.testIDSelector('button','login-submit').click();
+    }
+    async templatesTabCheck () {
+        while (!(super.testIDSelector('button','vert-nav-templates').isExisting())) {
+                    await super.theCaseWork.refresh(); // Consider waitUntil
+                    if (await super.testIDSelector('button','vert-nav-templates').isExisting()) {
+                        await super.openTemplatesTab();
+                        break;
+                    }
+                    if (await super.testIDSelector('button','menu-toggle-button').isExisting()) {
+                        await super.openTemplatesMenuBtn();
+                        break;
+                    }
+                    if (await super.closedExpandNav.isExisting()) {
+                        await super.openTemplatesExpandNav();
+                        break;
+                    }
+        }
     }
 }
 

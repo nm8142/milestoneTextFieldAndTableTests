@@ -214,9 +214,6 @@ class Templates extends Parent {
             chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
             return Array.from({ length: charLength }, () => chars.charAt(Math.floor(Math.random() * chars.length))).join('');
         }
-        testIDSelector (tag, testID) {
-            return $(`${tag}[data-testid="${testID}"]`);
-        }
         async deleteFromMore () {
             await this.tableRowMore.click();
             await this.testIDSelector('div','custom-data-table-context-menu-item-Remove').click();
