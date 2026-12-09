@@ -2,30 +2,16 @@ import Parent from './parent.js';
 import { Key } from 'webdriverio'
 
 class Templates extends Parent {
-    // GETTERS
-        // CREATE/EDIT MILESTONE
-            get milestoneName () {
-                return $('input[data-testid="milestone-template-name-input"]');
-            }
-            get milestoneDescription () {
-                return $('textarea[data-testid="milestone-template-description-input"]');
-            }
-            get milestoneDueDaysFromCreated () {
-                return $('input[data-testid="milestone-template-due-days-input"]');
-            }
-            get milestoneDeliverables () {
-                return $('textarea[data-testid="milestone-template-deliverables-input"]');
-            }
-            get milestoneSubmit () {
-                return $('button[data-testid="milestone-template-submit-button"]');
-            }
-            get milestoneCancel () {
-                return $('button[data-testid="milestone-template-cancel-button"]');
-            }
-        // ADD EVENT
-            get addEvent () {
-                return $('button[data-testid="link-button-Add Event"]');
-            }
+// CREATE/EDIT MILESTONE
+    milestoneName = super.testIDSelector('input','milestone-template-name-input');
+    milestoneDescription = super.testIDSelector('textarea','milestone-template-description-input');
+    milestoneDueDaysFromCreated = super.testIDSelector('input','milestone-template-due-days-input');
+    milestoneDeliverables = super.testIDSelector('textarea','milestone-template-deliverables-input');
+    milestoneSubmit = super.testIDSelector('button','milestone-template-submit-button');
+    milestoneCancel = super.testIDSelector('button','milestone-template-cancel-button');
+    // ADD EVENT
+        addEvent = super.testIDSelector('button','link-button-Add Event');
+        
             get eventName () {
                 return $('input[name="eventName"]');
             }
@@ -76,12 +62,12 @@ class Templates extends Parent {
             await browser.keys([Key.Backspace]);
             await browser.keys([Key.Tab]);
         }
+        async clearMilestoneName () {
+            await this.milestoneName.click();
+            await this.clearField();
+        }
         async unfocus () {
             await browser.keys([Key.Tab]);
-        }
-        async enterValue (selector, yourValue) {
-            await selector.click();
-            await selector.setValue(yourValue);
         }
         async submitMilestone () {
             await this.milestoneSubmit.click();
@@ -100,7 +86,7 @@ class Templates extends Parent {
             await this.taskCancel.click();
         }
         async abortNewMilestone (milestoneTitle) {
-            await this.milestoneName.setValue(milestoneTitle);
+            await super.testIDSelector('input','milestone-template-name-input').setValue(milestoneTitle);
             this.abortNewMilestoneName = milestoneTitle;
             await this.milestoneCancel.click();
         }
@@ -122,8 +108,8 @@ class Templates extends Parent {
             return $(`${selector}[placeholder="${placeholder}"]`);
         }
         async validMilestoneDueDaysCheck (milestoneTitle, validDueDays) {
-            await this.milestoneName.click();
-            await this.milestoneName.setValue(milestoneTitle);
+            await super.testIDSelector('input','milestone-template-name-input').click();
+            await super.testIDSelector('input','milestone-template-name-input').setValue(milestoneTitle);
             await this.milestoneDueDaysFromCreated.click();
             await this.milestoneDueDaysFromCreated.setValue(validDueDays);
             await this.milestoneSubmit.click();
@@ -147,13 +133,14 @@ class Templates extends Parent {
             await this.tableRowMore.click();
             await this.testIDSelector('div','custom-data-table-context-menu-item-Edit').click();
         }
-        generateRandomString (charLength, charType) {
-            allChars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
-            alphaChars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'
-            numChars = '0123456789';
-            specialChars = '!@#$%^&*()-=_+[]{};,.<>/?'
-            charTypes = [allChars, alphaChars, numChars, specialChars];
-            return Array.from({ length: charLength }, () => charTypes[charType].charAt(Math.floor(Math.random() * charTypes[charType].length))).join('');
+        generateRandomString (charLength, yourCharType) {
+            const charType = {
+                alphanum: 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789',
+                alpha: 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz',
+                num:'0123456789',
+                special: '!@#$%^&*()-=_+[]{};,.<>/?'
+            }
+            return Array.from({ length: charLength }, () => charType[yourCharType].charAt(Math.floor(Math.random() * charType[yourCharType].length))).join('');
         }
         async deleteFromMore () {
             await this.tableRowMore.click();

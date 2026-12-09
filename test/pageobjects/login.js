@@ -6,7 +6,7 @@ class Login extends Parent {
         await super.testIDSelector('input','login-password').setValue(password, { mask: true });
         await super.testIDSelector('button','login-submit').click();
         while (!(super.testIDSelector('button','vert-nav-templates').isExisting())) {
-                    await super.theCaseWork.refresh(); // Consider waitUntil
+                    await super.theCaseWork.refresh();
                     if (await super.testIDSelector('button','vert-nav-templates').isExisting()) {
                         await super.openTemplatesTab();
                         break;

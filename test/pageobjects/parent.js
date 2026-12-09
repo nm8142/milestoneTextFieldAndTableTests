@@ -1,14 +1,12 @@
 import { $, browser } from '@wdio/globals';
 
 export default class Parent {
-    // GETTERS
     get closedExpandNav () {
         return $('button[data-testid="vert-nav-collapse-button"][aria-expanded="false"]');
     }
     get theCaseWork () {
         return browser.url('https://app.thecasework.com/')
     }
-    // METHODS
     async openTemplatesTab () {
         await this.testIDSelector('button','vert-nav-templates').click();
     }
