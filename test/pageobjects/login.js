@@ -15,21 +15,6 @@ class Login extends Parent {
         await usernameTextbox.setValue(username, { mask: true});
         await passwordTextbox.setValue(password, { mask: true });
         await loginButton.click();
-        while (!(super.templatesTab.isExisting())) {
-                    await super.theCaseWork.refresh();
-                    if (await super.templatesTab.isExisting()) {
-                        await super.openTemplatesTab();
-                        break;
-                    }
-                    if (await super.mainMenu.isExisting()) {
-                        await super.openTemplatesMenuBtn();
-                        break;
-                    }
-                    if (await super.closedExpandNav.isExisting()) {
-                        await super.openTemplatesExpandNav();
-                        break;
-                    }
-        }
     }
 }
 

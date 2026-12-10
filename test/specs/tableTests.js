@@ -7,6 +7,7 @@ describe('Cancel Unsaved Changes in Milestone/Sub-Modals', () => {
     it('cancels Add Event', async () => {
         const testEventName = 'Jaleel';
         await Login.login(Credentials.testUsername,Credentials.testPassword);
+        await Templates.getTemplateButton();
         await Templates.openAddMilestone(); 
         await Templates.abortNewEvent(testEventName);
         await expect(Templates.getRowText(testEventName).not.toExist());

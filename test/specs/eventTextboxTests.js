@@ -7,6 +7,7 @@ describe('Add Event Text Fields', () => {
         describe('Event Name', () => {
             it('displays red border and appropriate error message when left empty', async () => {
                 await Login.login(Credentials.testUsername,Credentials.testPassword);
+                await Templates.getTemplateButton();
                 await Templates.openAddMilestone(); 
                 await Templates.addEvent.click();
                 await Templates.unfocus();
