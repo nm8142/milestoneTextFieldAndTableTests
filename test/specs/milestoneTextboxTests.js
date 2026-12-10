@@ -9,55 +9,60 @@ describe('Create/Edit Milestone', () => {
                 await Login.login(Credentials.testUsername,Credentials.testPassword);
                 await Templates.openAddMilestone();  
                 await Templates.clearMilestoneName();
-                await expect.soft(Templates.redBorderCheck(Templates.milestoneName)).toExist();
-                await expect.soft(Templates.errorMessageCheck('Milestone name is a required field.')).toExist();
+                await expect.soft(Templates.getRedBorder(Templates.milestoneName)).toExist();
+                await expect.soft(Templates.getErrorMessage('Milestone name is a required field.')).toExist();
             });
             it('displays red border and appropriate error message when given invalid inputs', async () => {
-                await Templates.milestoneName.setValue(generateRandomString(3,'special'));
-                await expect.soft(Templates.redBorderCheck(Templates.milestoneName)).toExist();
-                await expect.soft(Templates.errorMessageCheck('Contains invalid characters')).toExist();
-                await Templates.milestoneName.setValue(generateRandomString(50,'alphanum'));
-                await expect.soft(Templates.errorMessageCheck('50 character limit reached')).toExist();
+                const specialChars = Templates.generateRandomString(3,'special');
+                const fiftyChars = Templates.generateRandomString(50, 'alphanum');
+                const testStrings = [specialChars, fiftyChars];
+                const errorMessages = ['Contains invalid characters','50 character limit reached'] // Confirm with Bryce that second message is desired.
+                for (i = 0; i < errorMessages.length; i++) {
+                    await Templates.milestoneName.setValue(testStrings[i]);
+                    await expect(Templates.getRedBorder(Templates.milestoneName)).toExist();
+                    await expect(Templates.getErrorMessage(errorMessages[i])).toExist();
+                }
             });
             it('accepts submission with valid inputs', async () => {
                 const testString = Templates.generateRandomString(50, 'alphanum');
                 await Templates.milestoneName.setValue(testString);
                 await Templates.submitMilestone();
-                await expect(Templates.tableCheck(testString)).toExist();
+                await expect(Templates.getRowText(testString)).toExist();
             });
         });
         describe('Description & Deliverables', () => {
-            it('updates character counter for each character entered', async () => {
+            it('updates character counter and displays red border and appropriate error message', async () => {
                 const testString = Templates.generateRandomString(10);
+                const selectors = [Templates.milestoneDescription, Templates.milestoneDeliverables];
+                const charLimits = [800, 1000];
                 await Templates.openAddMilestone();
-                await Templates.counterCheck(Templates.testIDSelector('textarea','milestone-template-description-input'), testString, 800);
-                await Templates.counterCheck(Templates.milestoneDeliverables, testString, 1000);
-                await expect(Templates.counterCheck(Templates.milestoneDescription, testString, 800)).toExist();
-                await expect(Templates.counterCheck(Templates.milestoneDeliverables, testString, 1000)).toExist();
+                for (i = 0; i < selectors.length; i++) {
+                    await expect(Templates.getCharacterCount(selectors[i], testString, charLimits[i])).toExist();
+                    await expect.soft(Templates.getRedBorder(selectors[i])).toExist(); // Confirm with Bryce
+                    await expect.soft(Templates.getErrorMessage(`${charLimits[i]} character limit reached`)); // Confirm with Bryce
+                }
             });
-            it('enforces character limit and displays red border and appropriate error message when reached', async () => {
-                await expect.soft(Templates.milestoneDescInvalid).toExist();
-                await expect.soft(Templates.milestoneDescErrorMessage).toExist();
-            });
-        });
         describe('Due Days from Created', () => {
             it('has placeholder text when empty', async () => {
                 await Templates.clearField(Templates.milestoneDueDaysFromCreated);
-                await expect(Templates.placeholderCheck(Templates.milestoneDueDaysFromCreated, 0)).toExist();
+                await expect($(Templates.placeholderSelector(Templates.milestoneDueDaysFromCreated, 0))).toExist();
             });
             it('rejects non-numerical inputs and displays red border and appropriate error message', async () => {
-                await Templates.milestoneDueDaysFromCreated.setValue(generateRandomAlphaString(1))
-                await expect.soft(Templates.redBorderCheck(Templates.milestoneDueDaysFromCreated)).toExist();
-                await expect.soft(Templates.errorMessageCheck('Enter a number')).toExist();
+                const testString = Templates.generateRandomString(1, 'alpha');
+                await Templates.milestoneDueDaysFromCreated.setValue(testString);
+                await expect(Templates.getRedBorder(Templates.milestoneDueDaysFromCreated)).toExist();
+                await expect(Templates.getErrorMessage('Due Days from Created must be a number')).toExist();
             });
             it('accepts up to fifty digits and displays red border and appropriate error message for reaching limit', async () => {
-                await Templates.milestoneDueDaysFromCreated.setValue(Templates.generateRandomNumberString(51));
-                await expect.soft(Templates.redBorderCheck(Templates.milestoneDueDaysFromCreated)).toExist();
-                await expect.soft(Templates.errorMessageCheck('50 character limit reached')).toExist();
+                const testString = Templates.generateRandomString(51,'num');
+                await Templates.milestoneDueDaysFromCreated.setValue(testString);
+                await expect.soft(Templates.getRedBorder(Templates.milestoneDueDaysFromCreated)).toExist();
+                await expect.soft(Templates.getErrorMessage('50 character limit reached')).toExist(); // Confirm with Bryce
             });
             it('submits with valid inputs', async () => {
-                await Templates.validMilestoneDueDaysCheck('test', Templates.generateRandomNumberString(50));
-                await expect(tableCheck('test')).toExist();
+                await Templates.createMilestone('test', '','123','');
+                await expect(getRowText('123')).toExist();
             });
         });
     });
+});
