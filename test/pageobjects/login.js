@@ -11,7 +11,9 @@ class Login extends Parent {
         return $(super.testIDSelector('button','login-submit'));
     }
     async login (username, password) {
+        await this.usernameTextbox.click();
         await usernameTextbox.setValue(username, { mask: true});
+        await this.passwordTextbox.click();
         await passwordTextbox.setValue(password, { mask: true });
         await loginButton.click();
     }
