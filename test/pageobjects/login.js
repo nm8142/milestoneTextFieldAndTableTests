@@ -1,3 +1,4 @@
+import { $ } from '@wdio/globals';
 import Parent from './parent.js';
 
 class Login extends Parent {
