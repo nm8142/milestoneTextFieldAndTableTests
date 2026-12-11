@@ -7,7 +7,6 @@ describe('Add/Edit Task in Milestone Text Fields', () => {
         describe('Title', () => {
             it('produces red border and error message when left empty', async () => {
                 await Login.login(Credentials.testUsername, Credentials.testPassword);
-                await Templates.getTemplateButton();
                 await Templates.openAddMilestone(); 
                 await Templates.addTask.click();
                 await Templates.unfocusTaskTitle();

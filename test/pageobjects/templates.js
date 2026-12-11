@@ -86,8 +86,7 @@ class Templates extends Parent {
         await browser.keys([Key.Tab]);
     }
     async clearMilestoneName () {
-        await this.milestoneName.click();
-        await this.clearField();
+        await this.clearField(this.milestoneName);
     }
     async unfocus () {
         await browser.keys([Key.Tab]);
@@ -171,23 +170,6 @@ class Templates extends Parent {
     async deleteFromMore () {
         await this.tableRowMore.click();
         await this.tableRowDelete.click();
-    }
-    async getTemplateButton () {
-        while (!(super.templatesTab.isExisting())) {
-                    await super.theCaseWork.refresh();
-                    if (await super.templatesTab.isExisting()) {
-                        await super.openTemplatesTab();
-                        break;
-                    }
-                    if (await super.mainMenu.isExisting()) {
-                        await super.openTemplatesMenuBtn();
-                        break;
-                    }
-                    if (await super.closedExpandNav.isExisting()) {
-                        await super.openTemplatesExpandNav();
-                        break;
-                    }
-        }
     }
     generateRandomString (charLength, yourCharType) {
         const charType = {
